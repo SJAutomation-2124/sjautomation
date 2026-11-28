@@ -249,9 +249,9 @@ export const WORKS: Work[] = [
     title: '서보 튜닝기 HMI 솔루션',
     client: '개인 의뢰',
     img: '/images/works/servo-tuner-render.png',
-    imgCaption: '서보 튜너 화면 — AS IS / TO BE 게인 설정, Sine · Square 프로파일, 명령(녹색) · 응답(노랑) 파형',
+    imgCaption: '서보 튜너 화면 — AS IS / TO BE 게인 설정, 사인함수 · 구형파 프로파일, 명령(녹색) · 응답(노랑) 파형',
     imgContain: true,
-    imgBg: '#f7f8f9',
+    imgBg: '#f4f7fc',
     tech: ['LS ELECTRIC · BECKHOFF · MITSUBISHI 서보 대응', '서보 게인 튜닝', '실시간 응답 그래프'],
     summary:
       '서보 축에 사각파 · 사인파 명령을 넣고 응답 파형을 보면서 게인을 조정하는 튜닝 전용 화면입니다. LS ELECTRIC, BECKHOFF, MITSUBISHI 등 여러 제조사 서보에 같은 방식으로 적용할 수 있습니다.',
