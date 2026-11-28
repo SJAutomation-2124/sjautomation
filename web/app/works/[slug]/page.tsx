@@ -28,6 +28,8 @@ export default async function WorkDetailPage({ params }: { params: Promise<{ slu
 
   const related = WORKS.filter((w) => w.category === work.category && w.slug !== work.slug).slice(0, 3);
   const gallery = work.gallery ?? [];
+  // 넓은 화면 캡처가 섞여 있으면 사진을 한 줄에 하나씩 크게 보여줍니다.
+  const wideGallery = gallery.some((p) => p.ratio);
   const videos = work.videos ?? [];
 
   return (
@@ -114,10 +116,16 @@ export default async function WorkDetailPage({ params }: { params: Promise<{ slu
 
             <BodyBlock num="02" tag="APPROACH" title="진행 방식" text={work.approach}>
               {gallery.length > 0 && (
-                <div className={gallery.length > 1 ? 'grid grid-2' : 'grid'} style={{ marginTop: 28, gap: 16 }}>
+                <div className={gallery.length > 1 && !wideGallery ? 'grid grid-2' : 'grid'} style={{ marginTop: 28, gap: 16 }}>
                   {gallery.map((photo, i) => (
                     <figure key={photo.src} style={{ margin: 0, border: '1px solid var(--line)', background: '#fff', padding: 10 }}>
-                      <div style={{ position: 'relative', height: 'clamp(240px, 36vw, 420px)', background: '#f1f3f5' }}>
+                      <div
+                        style={{
+                          position: 'relative',
+                          ...(photo.ratio ? { aspectRatio: photo.ratio } : { height: 'clamp(240px, 36vw, 420px)' }),
+                          background: '#f1f3f5',
+                        }}
+                      >
                         <Image src={photo.src} alt={photo.caption} fill sizes="(max-width: 900px) 100vw, 800px" style={{ objectFit: 'contain' }} />
                       </div>
                       <figcaption className="mono" style={{ padding: '12px 4px 4px', fontSize: 11, color: 'var(--faint)', lineHeight: 1.6 }}>
