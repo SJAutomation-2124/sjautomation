@@ -6,6 +6,7 @@ import type { Metadata } from 'next';
 import { HOME_DESCRIPTION, HOME_TITLE, pageMeta } from '@/lib/seo';
 import { formatDate } from '@/lib/inquiry';
 import { createAdminClient } from '@/lib/supabase-admin';
+import { SERVICES } from '@/lib/services';
 import { WORKS } from '@/lib/works';
 
 export const metadata: Metadata = pageMeta({ title: HOME_TITLE, absoluteTitle: true, description: HOME_DESCRIPTION, path: '/' });
@@ -200,6 +201,27 @@ export default async function HomePage() {
                   </div>
                 </div>
               </article>
+            ))}
+          </div>
+
+          {/* 특화 서비스 바로가기 */}
+          <div className="grid grid-2" style={{ marginTop: 20 }}>
+            {SERVICES.map((s) => (
+              <Link
+                href={`/business/${s.slug}`}
+                className="card link-card"
+                key={s.slug}
+                style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 20, padding: '24px 28px' }}
+              >
+                <div>
+                  <span className="tag mono">SPECIALTY · {s.tag}</span>
+                  <h3 style={{ fontSize: 19, fontWeight: 600, letterSpacing: '-0.01em', marginBottom: 6, wordBreak: 'keep-all' }}>{s.title}</h3>
+                  <p style={{ margin: 0, fontSize: 14, lineHeight: 1.7, color: 'var(--muted)', wordBreak: 'keep-all' }}>{s.short}</p>
+                </div>
+                <span aria-hidden="true" style={{ fontSize: 22, color: 'var(--accent)', flexShrink: 0 }}>
+                  →
+                </span>
+              </Link>
             ))}
           </div>
         </div>

@@ -32,7 +32,7 @@ export default function SiteHeader() {
         <nav className="nav-row" aria-label="주요 메뉴">
           {NAV_LINKS.map((link) => {
             const active = pathname === link.href || pathname.startsWith(link.href + '/');
-            return (
+            const pill = (
               <Link
                 key={link.href}
                 href={link.href}
@@ -40,6 +40,21 @@ export default function SiteHeader() {
               >
                 {link.label}
               </Link>
+            );
+            if (!link.children) return pill;
+            return (
+              <div className="nav-item" key={link.href}>
+                {pill}
+                <div className="nav-sub">
+                  <div className="nav-sub-inner">
+                    {link.children.map((c) => (
+                      <Link key={c.href + c.label} href={c.href} className={pathname === c.href ? 'is-current' : undefined}>
+                        {c.label}
+                      </Link>
+                    ))}
+                  </div>
+                </div>
+              </div>
             );
           })}
           <Link href="/request" className="nav-pill is-cta">

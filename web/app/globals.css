@@ -372,6 +372,46 @@ h3 {
   background: #e8edf3;
 }
 
+/* 하위 메뉴: 넓은 화면에서 마우스를 올리거나 키보드로 들어가면 펼침 */
+.nav-item {
+  position: relative;
+  display: flex;
+}
+.nav-sub {
+  display: none;
+  position: absolute;
+  top: 100%;
+  left: 0;
+  padding-top: 8px;
+  z-index: 60;
+}
+.nav-item:hover .nav-sub,
+.nav-item:focus-within .nav-sub {
+  display: block;
+}
+.nav-sub-inner {
+  min-width: 240px;
+  padding: 6px;
+  background: var(--dark-header);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: var(--radius);
+  box-shadow: 0 14px 30px rgba(0, 0, 0, 0.35);
+}
+.nav-sub-inner a {
+  display: block;
+  padding: 12px 14px;
+  font-size: 15px;
+  font-weight: 500;
+  color: #cbd3db;
+  white-space: nowrap;
+  border-radius: var(--radius);
+}
+.nav-sub-inner a:hover,
+.nav-sub-inner a.is-current {
+  background: rgba(255, 255, 255, 0.1);
+  color: #fff;
+}
+
 @media (max-width: 900px) {
   .site-header .util-row {
     display: none;
@@ -397,6 +437,11 @@ h3 {
     padding: 0 16px;
     font-size: 15px;
     flex-shrink: 0;
+  }
+  /* 휴대폰 메뉴는 가로로 밀어 보는 한 줄이라 하위 메뉴를 펼치지 않습니다 (사업분야 페이지에서 바로 이어짐). */
+  .nav-item:hover .nav-sub,
+  .nav-item:focus-within .nav-sub {
+    display: none;
   }
 }
 

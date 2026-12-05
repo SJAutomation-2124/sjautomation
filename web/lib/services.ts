@@ -9,6 +9,8 @@ export type Service = {
   slug: string;
   tag: string;
   title: string;
+  /** 메인 화면 링크에 쓰는 한 줄 소개. */
+  short: string;
   /** 검색 결과에 보이는 제목 (사이트 이름은 자동으로 붙습니다). */
   seoTitle: string;
   description: string;
@@ -30,6 +32,7 @@ export const SERVICES: Service[] = [
     slug: 'retrofit',
     tag: 'RETROFIT',
     title: '노후 장비 개조 · 리트로핏',
+    short: '새 장비를 사지 않고, 쓰던 기계의 조작부 · 제어부만 바꿔 살립니다.',
     seoTitle: '노후 장비 개조 · CNC 리트로핏 · 컨트롤러 교체',
     description:
       '새 장비를 사지 않고 쓰던 기계를 살립니다. 노후 CNC · 절곡기 · 절단기의 조작부를 터치 HMI로 바꾸고, 오래된 CNC에 DNC 전송기를 붙이고, 수동 장비를 CNC로 개조하고, 기존 설비에 실시간 모니터링을 붙입니다. 경기 화성 에스제이모션.',
@@ -98,6 +101,7 @@ export const SERVICES: Service[] = [
     slug: 'motion-tuning',
     tag: 'MOTION TUNING',
     title: '모션 제어 · 서보 튜닝',
+    short: '장비는 그대로 두고, 서보 튜닝과 모션 제어만 따로 맡기실 수 있습니다.',
     seoTitle: '서보 튜닝 · 모션 제어 외주 — ACS · Elmo · PLC · 임베디드',
     description:
       '장비 제작사와 연구실을 위한 모션 제어 · 서보 튜닝. ACS Motion Control · Elmo · Delta Tau · LS ELECTRIC · BECKHOFF · MITSUBISHI 제어기 프로그램과 튜닝, 고속 IO, ARM 임베디드 보드 · 펌웨어, 전용 HMI까지. 경기 화성 에스제이모션.',
