@@ -14,6 +14,7 @@ export const metadata: Metadata = pageMeta({
 
 const AREAS = [
   {
+    id: 'machine',
     num: '01',
     tag: 'TURNKEY',
     title: '자동화 기계 제작',
@@ -30,6 +31,7 @@ const AREAS = [
     imgFirst: true,
   },
   {
+    id: 'machining',
     num: '02',
     tag: 'DESIGN & MACHINING',
     title: '설계 · 가공',
@@ -46,6 +48,7 @@ const AREAS = [
     imgFirst: false,
   },
   {
+    id: 'control',
     num: '03',
     tag: 'MOTION & CONTROL',
     title: '모션 · 제어',
@@ -64,6 +67,7 @@ const AREAS = [
     imgFirst: true,
   },
   {
+    id: 'smart-factory',
     num: '04',
     tag: 'SMART FACTORY',
     title: '스마트팩토리 · 고도화',
@@ -110,7 +114,7 @@ export default function BusinessPage() {
 
       {AREAS.map((area, i) => (
         <Fragment key={area.num}>
-          <section className="section" style={{ paddingTop: 80, paddingBottom: 0 }}>
+          <section id={area.id} className="section anchor-target" style={{ paddingTop: 80, paddingBottom: 0 }}>
             <div
               className={`container grid ${area.imgFirst ? 'split-5-7' : 'split-7-5'}`}
               style={{ alignItems: 'start' }}
@@ -229,7 +233,7 @@ function AreaBody({ area }: { area: (typeof AREAS)[number] }) {
 
 function Specialty() {
   return (
-    <section className="section" style={{ paddingTop: 0, paddingBottom: 0 }}>
+    <section id="specialty" className="section anchor-target" style={{ paddingTop: 0, paddingBottom: 0 }}>
       <div className="container">
         <div className="eyebrow">
           <span className="num mono">+</span>

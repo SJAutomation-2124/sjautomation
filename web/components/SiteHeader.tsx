@@ -2,6 +2,7 @@
 
 import Image from 'next/image';
 import Link from 'next/link';
+import { Fragment } from 'react';
 import { usePathname } from 'next/navigation';
 import { NAV_LINKS } from '@/lib/nav';
 import { EMAIL, EMAIL_HREF, PHONE, PHONE_HREF } from '@/lib/contact';
@@ -42,15 +43,20 @@ export default function SiteHeader() {
               </Link>
             );
             if (!link.children) return pill;
+            // 클릭한 링크에 포커스가 남으면 하위 메뉴가 계속 펼쳐져 있으므로 클릭 뒤 포커스를 풉니다.
             return (
-              <div className="nav-item" key={link.href}>
+              <div className="nav-item" key={link.href} onClick={() => (document.activeElement as HTMLElement | null)?.blur()}>
                 {pill}
                 <div className="nav-sub">
                   <div className="nav-sub-inner">
-                    {link.children.map((c) => (
-                      <Link key={c.href + c.label} href={c.href} className={pathname === c.href ? 'is-current' : undefined}>
-                        {c.label}
-                      </Link>
+                    {link.children.map((c, i) => (
+                      <Fragment key={c.href + c.label}>
+                        <Link href={c.href} className={pathname === c.href ? 'is-current' : undefined}>
+                          {c.num && <span className="nav-sub-num mono">{c.num}</span>}
+                          {c.label}
+                        </Link>
+                        {i === 0 && <span className="nav-sub-sep" />}
+                      </Fragment>
                     ))}
                   </div>
                 </div>
