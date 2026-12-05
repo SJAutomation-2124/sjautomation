@@ -1,6 +1,7 @@
 import type { MetadataRoute } from 'next';
 import { SITE_URL } from '@/lib/seo';
 import { createAdminClient } from '@/lib/supabase-admin';
+import { SERVICES } from '@/lib/services';
 import { WORKS } from '@/lib/works';
 
 export const revalidate = 3600;
@@ -11,6 +12,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     ['', 1, 'monthly'],
     ['/about', 0.8, 'monthly'],
     ['/business', 0.9, 'monthly'],
+    ...SERVICES.map((s): [string, number, 'monthly'] => [`/business/${s.slug}`, 0.8, 'monthly']),
     ['/works', 0.9, 'weekly'],
     ['/request', 0.7, 'daily'],
     ['/notice', 0.5, 'weekly'],

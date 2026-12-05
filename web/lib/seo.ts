@@ -63,6 +63,20 @@ export const SITE_KEYWORDS = [
   '4m 가공',
   '장척 가공',
   '문형 머시닝센터',
+  // 2026-12-05 추가: 특화 서비스 페이지 (/business/retrofit, /business/motion-tuning)
+  '노후 장비 개조',
+  '노후 CNC 개조',
+  'CNC 리트로핏',
+  '컨트롤러 교체',
+  '절곡기 컨트롤러',
+  '터치 HMI 전환',
+  'DNC 전송기',
+  '서보 튜닝',
+  '서보 튜닝 외주',
+  '모션 제어 외주',
+  'ACS 튜닝',
+  'Elmo 튜닝',
+  '경기 남부 자동화',
 ];
 export const OG_IMAGE = { url: '/og.png', width: 1200, height: 630, alt: '에스제이모션 SJ MOTION — 자동화 기계 제작 · PLC 제어 · 스마트팩토리' };
 
@@ -121,5 +135,5 @@ export const ORGANIZATION_JSON_LD = {
     addressCountry: 'KR',
   },
   areaServed: 'KR',
-  knowsAbout: ['산업자동화', '자동화 기계 제작', 'PLC 제어', '서보 모션 제어', 'ACS Motion Control · Elmo 모션 제어기 적용', '임베디드 시스템', '스마트팩토리', 'SCADA', 'ERP 연동', '로보틱스', '프레나(문형 머시닝센터) 가공', '오쿠마 가공', '대형 밀링 가공', '4m 이상 장척 가공'],
+  knowsAbout: ['산업자동화', '자동화 기계 제작', '노후 장비 개조 · 리트로핏', 'DNC 전송기', 'PLC 제어', '서보 모션 제어', '서보 튜닝', 'ACS Motion Control · Elmo 모션 제어기 적용', '임베디드 시스템', '스마트팩토리', 'SCADA', 'ERP 연동', '로보틱스', '프레나(문형 머시닝센터) 가공', '오쿠마 가공', '대형 밀링 가공', '4m 이상 장척 가공'],
 };

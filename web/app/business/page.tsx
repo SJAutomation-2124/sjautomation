@@ -2,6 +2,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import type { Metadata } from 'next';
 import { pageMeta } from '@/lib/seo';
+import { SERVICES } from '@/lib/services';
 
 export const metadata: Metadata = pageMeta({
   title: '사업분야',
@@ -130,6 +131,35 @@ export default function BusinessPage() {
           </div>
         </section>
       ))}
+
+      {/* 특화 서비스 */}
+      <section className="section" style={{ paddingTop: 88, paddingBottom: 0 }}>
+        <div className="container">
+          <div className="eyebrow">
+            <span className="num mono">+</span>
+            <span className="rule" />
+            <span className="label mono">SPECIALTY</span>
+          </div>
+          <h2 style={{ fontSize: 32, fontWeight: 600, letterSpacing: '-0.02em', marginBottom: 14 }}>특화 서비스</h2>
+          <p style={{ fontSize: 15, lineHeight: 1.85, color: 'var(--muted)', maxWidth: 640, marginBottom: 32 }}>
+            자주 찾으시는 일은 따로 모아 자세히 정리했습니다.
+          </p>
+          <div className="grid grid-2">
+            {SERVICES.map((s) => (
+              <Link href={`/business/${s.slug}`} className="card link-card" key={s.slug}>
+                <div style={{ position: 'relative', height: 220, background: '#fff' }}>
+                  <Image src={s.img} alt={s.imgAlt} fill sizes="(max-width: 640px) 100vw, 600px" style={{ objectFit: 'contain', objectPosition: s.imgPosition }} />
+                </div>
+                <div className="card-body">
+                  <span className="tag mono">{s.tag}</span>
+                  <h3 style={{ fontSize: 20, fontWeight: 600, letterSpacing: '-0.01em', marginBottom: 8, wordBreak: 'keep-all' }}>{s.title}</h3>
+                  <p style={{ margin: 0, fontSize: 14, lineHeight: 1.75, color: 'var(--muted)' }}>{s.lead[0]}</p>
+                </div>
+              </Link>
+            ))}
+          </div>
+        </div>
+      </section>
 
       {/* 진행 순서 */}
       <section className="section section--dark" style={{ marginTop: 88 }}>
