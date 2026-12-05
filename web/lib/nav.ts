@@ -12,7 +12,7 @@ export const NAV_LINKS: NavLink[] = [
       { href: '/business', label: '사업분야 전체' },
       { href: '/business#machine', label: '자동화 기계 제작', num: '01' },
       { href: '/business/retrofit', label: '노후 장비 개조 · 리트로핏', num: '+' },
-      { href: '/business/motion-tuning', label: '모션 제어 · 서보 튜닝', num: '+' },
+      { href: '/business/motion-tuning', label: '서보 · 모션 튜닝 외주', num: '+' },
       { href: '/business#machining', label: '설계 · 가공', num: '02' },
       { href: '/business#control', label: '모션 · 제어', num: '03' },
       { href: '/business#smart-factory', label: '스마트팩토리 · 고도화', num: '04' },

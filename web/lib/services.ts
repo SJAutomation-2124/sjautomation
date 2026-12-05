@@ -100,11 +100,11 @@ export const SERVICES: Service[] = [
   {
     slug: 'motion-tuning',
     tag: 'MOTION TUNING',
-    title: '모션 제어 · 서보 튜닝',
+    title: '서보 · 모션 튜닝 외주',
     short: '장비는 그대로 두고, 서보 튜닝과 모션 제어만 따로 맡기실 수 있습니다.',
     seoTitle: '서보 튜닝 · 모션 제어 외주 — ACS · Elmo · PLC · 임베디드',
     description:
-      '장비 제작사와 연구실을 위한 모션 제어 · 서보 튜닝. ACS Motion Control · Elmo · Delta Tau · LS ELECTRIC · BECKHOFF · MITSUBISHI 제어기 프로그램과 튜닝, 고속 IO, ARM 임베디드 보드 · 펌웨어, 전용 HMI까지. 경기 화성 에스제이모션.',
+      '장비 제작사와 연구실을 위한 서보 · 모션 튜닝 외주. ACS Motion Control · Elmo · Delta Tau · LS ELECTRIC · BECKHOFF · MITSUBISHI 제어기 프로그램과 튜닝, 고속 IO, ARM 임베디드 보드 · 펌웨어, 전용 HMI까지. 경기 화성 에스제이모션.',
     img: '/images/works/servo-tuner-render.png',
     imgAlt: '서보 게인을 조정하며 명령과 응답 파형을 비교하는 튜닝 화면',
     imgPosition: 'center',
