@@ -49,7 +49,7 @@ const BUSINESS_AREAS = [
   },
 ];
 
-const RECENT_WORKS = ['cnc-milling-dnc-transmitter', 'cnc-retrofit', 'press-brake-scada'].map(
+const RECENT_WORKS = ['press-brake-touch-hmi-simulator', 'cnc-milling-dnc-transmitter', 'press-brake-scada', 'cnc-retrofit'].map(
   (slug) => WORKS.find((w) => w.slug === slug)!,
 );
 
@@ -279,21 +279,21 @@ export default async function HomePage() {
             </Link>
           </div>
 
-          <div className="grid grid-3">
+          <div className="grid grid-4">
             {RECENT_WORKS.map((work) => (
               <Link href={`/works/${work.slug}`} className="card link-card" key={work.slug}>
-                <div style={{ position: 'relative', height: 240 }}>
+                <div style={{ position: 'relative', height: 200 }}>
                   <Image
                     src={work.img}
                     alt={work.title}
                     fill
-                    sizes="(max-width: 640px) 100vw, 400px"
+                    sizes="(max-width: 640px) 100vw, (max-width: 900px) 50vw, 300px"
                     style={{ objectFit: 'cover', objectPosition: work.imgPosition }}
                   />
                 </div>
                 <div className="card-body">
                   <span className="tag mono">{work.category}</span>
-                  <h3 style={{ fontSize: 20, fontWeight: 600, letterSpacing: '-0.01em', wordBreak: 'keep-all' }}>{work.title}</h3>
+                  <h3 style={{ fontSize: 18, fontWeight: 600, letterSpacing: '-0.01em', lineHeight: 1.5, wordBreak: 'keep-all' }}>{work.title}</h3>
                 </div>
               </Link>
             ))}
